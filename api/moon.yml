@@ -1,0 +1,21 @@
+# https://moonrepo.dev/docs/config/project
+$schema: './cache/schemas/project.json'
+
+layer: 'application'
+language: 'python'
+stack: 'backend'
+
+toolchain:
+  python:
+    version: 3.12.9
+
+tasks:
+  dev:
+    # launch the api web server with reload (watching for file changes)
+    command: 'uv run uvicorn main:app --header server:undisclosed --host 0.0.0.0 --port 8080 --reload'
+    preset: server
+
+  run-in-docker:
+    # launch the api web server without reload (without watching for file changes)
+    command: 'uv run uvicorn main:app --header server:undisclosed --host 0.0.0.0 --port 8080'
+    preset: server

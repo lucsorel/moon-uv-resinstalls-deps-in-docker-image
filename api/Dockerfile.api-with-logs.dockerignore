@@ -1,0 +1,18 @@
+# ignores everything
+*
+
+# explicitely includes
+!.moon/toolchain.yml
+!.moon/workspace.yml
+!api/main.py
+!api/pyproject.toml
+!api/moon.yml
+!api/README.md
+!api/uv.lock
+!.prototools
+!moon.yml
+
+# exclude from what is included
+.venv/
+__pycache__/
+*.pyc

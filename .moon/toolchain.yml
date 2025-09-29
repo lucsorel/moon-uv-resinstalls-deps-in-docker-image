@@ -1,0 +1,11 @@
+# https://moonrepo.dev/docs/config/toolchain
+$schema: './cache/schemas/toolchain.json'
+
+proto:
+  # version used by the ci github actions
+  version: '0.53.0'
+
+python:
+  packageManager: 'uv'
+  uv:
+    version: '0.8.22'

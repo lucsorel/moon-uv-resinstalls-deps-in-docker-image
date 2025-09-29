@@ -1,0 +1,10 @@
+# https://moonrepo.dev/docs/config/workspace
+$schema: './cache/schemas/workspace.json'
+
+projects:
+  api: 'api'
+
+vcs:
+  manager: 'git'
+  provider: 'github'
+  defaultBranch: 'main'
