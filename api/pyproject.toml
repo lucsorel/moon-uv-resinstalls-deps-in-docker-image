@@ -1,0 +1,13 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12.9"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.118.0",
+]
+
+[tool.uv]
+# let moon handle the python installation
+python-preference = "only-system"
