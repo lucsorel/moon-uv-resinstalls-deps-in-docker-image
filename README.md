@@ -493,3 +493,38 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
 ```
+
+## State evolution of /app/.moon/cache
+
+```sh
+$ docker run --rm -it -p 8080:8080 api-with-moon:latest /bin/bash
+
+# size of moon's cache files before running a task (I manually removed details about the schema files)
+$ cd /app/.moon/cache
+$ find -type f -exec stat --printf='%n %s bytes\n' {} \;
+
+./states/setupToolchain-python-3.12.9.json 110 bytes
+./states/api/installDeps-python.json 74 bytes
+./hashes/58004f510b0db0efb3b111a9be1bd89e25416569a0b5365ffdd99a5d76ff29e4.json 45 bytes
+./CACHEDIR.TAG 147 bytes
+./runReport.json 2732 bytes
+
+# run the task
+$ cd /app
+$ moon r api:run-in-docker
+
+# size of moon's cache files after running the task
+$ cd /app/.moon/cache
+$ find -type f -exec stat --printf='%n %s bytes\n' {} \;
+./states/setupToolchain-python-3.12.9.json 110 bytes
+./states/api/installDeps-python.json 74 bytes
+./states/api/snapshot.json 4647 bytes
+./states/api/run-in-docker/stdout.log 0 bytes
+./states/api/run-in-docker/stderr.log 0 bytes
+./states/api/run-in-docker/lastRun.json 82 bytes
+./states/moonVersionCheck.json 80 bytes
+./hashes/58004f510b0db0efb3b111a9be1bd89e25416569a0b5365ffdd99a5d76ff29e4.json 45 bytes
+./hashes/a2ffe1b384b565c723282d7a5a79fefcf4b622e5178042163373ff673da73814.json 44 bytes
+./CACHEDIR.TAG 147 bytes
+./runReport.json 4120 bytes
+```
